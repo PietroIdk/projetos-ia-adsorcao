@@ -119,13 +119,14 @@ def main():
         "importancia": modelo.feature_importances_,
     }).sort_values("importancia", ascending=False)
 
-    print("\n=== Importância das Variáveis ===")
-    for _, linha in importancias.iterrows():
-        print(f"  {linha['variavel']:<22} {linha['importancia'] * 100:.2f}%")
-
     fig_imp, ax_imp = plt.subplots(figsize=(8, 5))
-    importancias.plot.barh(ax=ax_imp)
-    ax_imp.set(xlabel="Importância", title="Importância dos descritores")
+    importancias.sort_values("importancia").plot.barh(
+        x="variavel",
+        y="importancia",
+        legend=False,
+        ax=ax_imp,
+    )
+    ax_imp.set(xlabel="Importância", ylabel="Descritores", title="Importância dos descritores")
     fig_imp.tight_layout()
     fig_imp.savefig(Path(__file__).resolve().parent / "importancia_descritores.png", dpi=160)
     plt.close(fig_imp)
